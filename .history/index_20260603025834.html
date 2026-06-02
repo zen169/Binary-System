@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Binary System — The Language of Computers</title>
+  <meta name="description" content="An educational deep-dive into the binary system, bits, decimal-to-binary conversion, and how computers process information using 0s and 1s.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Background Layers -->
+<canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+<!-- Custom cursor -->
+<div id="customCursor" aria-hidden="true"></div>
+
+<div class="radial-glows" aria-hidden="true">
+  <div class="glow-spot top-left"></div>
+  <div class="glow-spot bottom-right"></div>
+  <div class="glow-spot center-glow"></div>
+</div>
+
+<!-- Bottom Gradient Blur Effect -->
+<div class="bottom-blur-effect" aria-hidden="true"></div>
+
+<!-- Nav Logo (fixed left, outside pill) -->
+<a href="#home" class="nav-logo gradient-text" aria-label="Binary System">BINARY</a>
+
+<!-- Navigation Pill (centered, links only) -->
+<header class="navbar" role="banner">
+  <nav role="navigation" aria-label="Main navigation">
+    <ul class="nav-links">
+      <li><a href="#home">HOME</a></li>
+      <li><a href="#topic">TOPIC</a></li>
+      <li><a href="#conversion">CONVERSION</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+      <span class="nav-indicator"></span>
+    </ul>
+  </nav>
+  <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Mobile Drawer -->
+<div class="drawer-overlay" aria-hidden="true"></div>
+<nav class="mobile-drawer" role="navigation" aria-label="Mobile navigation">
+  <a href="#home">HOME</a>
+  <a href="#topic">TOPIC</a>
+  <a href="#conversion">CONVERSION</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+
+<main>
+
+<!-- ==================== HOME ==================== -->
+<section id="home" class="hero">
+  <div id="hero3DContainer" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-content">
+  <h1 class="hero-title"><span class="accent">BINARY</span> SYSTEM</h1>
+  <p class="hero-sub">An educational deep-dive into the language of computers</p>
+
+  <div class="binary-clock" aria-label="Binary clock showing current time">
+    <div class="clock-col">
+      <span class="clock-label">HRS</span>
+      <div class="clock-bits" id="clock-h">
+        <span class="clock-bit off">0</span><span class="clock-bit off">0</span><span class="clock-bit off">0</span>
+        <span class="clock-bit off">0</span><span class="clock-bit off">0</span><span class="clock-bit off">0</span>
+      </div>
+    </div>
+    <div class="clock-col">
+      <span class="clock-label">MIN</span>
+      <div class="clock-bits" id="clock-m">
+        <span class="clock-bit off">0</span><span class="clock-bit off">0</span><span class="clock-bit off">0</span>
+        <span class="clock-bit off">0</span><span class="clock-bit off">0</span><span class="clock-bit off">0</span>
+      </div>
+    </div>
+    <div class="clock-col">
+      <span class="clock-label">SEC</span>
+      <div class="clock-bits" id="clock-s">
+        <span class="clock-bit off">0</span><span class="clock-bit off">0</span><span class="clock-bit off">0</span>
+        <span class="clock-bit off">0</span><span class="clock-bit off">0</span><span class="clock-bit off">0</span>
+      </div>
+    </div>
+  </div>
+
+  <a href="#topic" class="scroll-caret" aria-label="Scroll down">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </a>
+  </div><!-- /.hero-content -->
+</section>
+
+
+<div class="accent-line"></div>
+
+<!-- ==================== TOPIC ==================== -->
+<section id="topic">
+  <h2 class="section-title reveal-element">Topics</h2>
+
+  <div class="card-grid three-col">
+
+    <!-- Card 1: Binary System -->
+    <article class="glass-card topic-card reveal-element">
+      <span class="card-num">01</span>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/>
+          <line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/>
+        </svg>
+      </div>
+      <h3>Binary System</h3>
+      <p>All computer data is represented using binary — a number system built entirely on two symbols: 0 and 1. It is the foundational language that every computer, program, and digital device operates on.</p>
+      <button class="show-more-btn" data-target="topicModal1">Show more →</button>
+    </article>
+
+    <!-- Card 2: What are Bits? -->
+    <article class="glass-card topic-card reveal-element">
+      <span class="card-num">02</span>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+        </svg>
+      </div>
+      <h3>What are Bits?</h3>
+      <p>Bits are the smallest unit of data in computing, each represented as either a 0 or a 1. They are the building blocks behind every instruction a computer processes.</p>
+      <button class="show-more-btn" data-target="topicModal2">Show more →</button>
+    </article>
+
+    <!-- Card 3: Decimal Integers & Fractions -->
+    <article class="glass-card topic-card reveal-element">
+      <span class="card-num">03</span>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/>
+          <line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/>
+        </svg>
+      </div>
+      <h3>Decimal Integers &amp; Fractions</h3>
+      <p>A decimal integer is a string of decimal digits, while a decimal fraction includes an embedded decimal point. These two forms are the basis for all binary conversion methods.</p>
+      <button class="show-more-btn" data-target="topicModal3">Show more →</button>
+    </article>
+  </div>
+
+  <!-- Binary Table -->
+  <div class="table-toggle">
+    <button data-toggle="binaryTablePanel" data-text-open="Show Binary Table " data-text-close="Hide Binary Table ">Show Binary Table <span class="arrow">▼</span></button>
+  </div>
+  <div id="binaryTablePanel" class="binary-table-panel">
+    <table class="binary-table">
+      <thead><tr><th>DECIMAL</th><th>BINARY</th><th>DECIMAL</th><th>BINARY</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>0000</td><td>8</td><td>1000</td></tr>
+        <tr><td>1</td><td>0001</td><td>9</td><td>1001</td></tr>
+        <tr><td>2</td><td>0010</td><td>10</td><td>1010</td></tr>
+        <tr><td>3</td><td>0011</td><td>11</td><td>1011</td></tr>
+        <tr><td>4</td><td>0100</td><td>12</td><td>1100</td></tr>
+        <tr><td>5</td><td>0101</td><td>13</td><td>1101</td></tr>
+        <tr><td>6</td><td>0110</td><td>14</td><td>1110</td></tr>
+        <tr><td>7</td><td>0111</td><td>15</td><td>1111</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="accent-line"></div>
+
+<!-- ==================== CONVERSION ==================== -->
+<section id="conversion">
+  <h2 class="section-title reveal-element">Conversion</h2>
+
+  <div class="card-grid three-col">
+
+    <!-- Decimal to Binary (Integers) -->
+    <article class="glass-card reveal-element">
+      <span class="card-num">01</span>
+      <h3>Decimal to Binary (Integers)</h3>
+      <p>To convert decimal integers from base 10 to any other base, divide that number repeatedly by the value of the base to which the number is being converted. The division operation is repeated until the quotient is zero. The remainders – written in reverse of the order in which they were obtained – form the new equivalent numeral.</p>
+      <button class="example-toggle" id="seeEx1Btn" data-target="exampleModal1">See Example →</button>
+    </article>
+
+    <!-- Decimal to Binary (Fractions) -->
+    <article class="glass-card reveal-element">
+      <span class="card-num">02</span>
+      <h3>Decimal to Binary (Fractions)</h3>
+      <p>The conversion of decimal fractions to binary may be accomplished using several techniques. A much simpler method consists of repeatedly doubling the decimal fraction and noting the integral part of the product.</p>
+      <button class="example-toggle" id="seeEx2Btn" data-target="exampleModal2">See Example →</button>
+    </article>
+
+    <!-- Binary to Decimal -->
+    <article class="glass-card reveal-element">
+      <span class="card-num">03</span>
+      <h3>Binary to Decimal</h3>
+      <p>Binary numerals can be converted to decimal by the use of expanded notation.</p>
+      <button class="example-toggle" id="seeEx3Btn" data-target="exampleModal3">See Example →</button>
+    </article>
+  </div>
+
+  <!-- Converter Widget -->
+  <div class="glass-card converter-widget reveal-element">
+    <h3>Live Converter</h3>
+    <div class="conv-row">
+      <label for="decInput">Decimal</label>
+      <input type="text" id="decInput" placeholder="Enter decimal number" autocomplete="off">
+    </div>
+    <div class="conv-row">
+      <label for="binInput">Binary</label>
+      <input type="text" id="binInput" placeholder="Enter binary number" autocomplete="off">
+    </div>
+    <div class="conv-row">
+      <label for="hexInput">Hexadecimal</label>
+      <input type="text" id="hexInput" placeholder="Enter hex value" autocomplete="off">
+    </div>
+    <div class="conv-steps" id="convSteps">Type a number above to see conversion steps</div>
+    <div class="conv-actions">
+      <button id="copyBtn">Copy Result</button>
+    </div>
+  </div>
+
+  <!-- ASCII Table Button -->
+  <div class="ascii-btn reveal-element">
+    <button id="asciiOpenBtn">ASCII TABLE</button>
+  </div>
+</section>
+
+<div class="accent-line"></div>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact">
+  <h2 class="section-title reveal-element">Meet Our Team</h2>
+
+  <div class="team-single-container">
+    <article class="glass-card team-card-single reveal-element">
+      <div class="team-avatar-container">
+        <img src="images/photos/efren mangurali.png" alt="Efren Mangurali" class="avatar-photo">
+      </div>
+      <h3 class="gradient-text">Efren C. Mangurali Jr.</h3>
+      <span class="member-role">Lead Developer & Designer</span>
+      
+      <div class="accent-line" style="margin: 1.5rem 0 1rem 0;"></div>
+      
+      <div class="contact-glass-rows">
+        <a class="contact-glass-row" href="https://www.facebook.com/zen.fks" target="_blank" rel="noopener">
+          <div class="contact-left">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            <span class="contact-label-text">Facebook</span>
+          </div>
+          <span class="contact-value">Efren Mangurali</span>
+        </a>
+        
+        <a class="contact-glass-row" href="mailto:efrenmangurali@gmail.com">
+          <div class="contact-left">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,4 12,13 2,4"/></svg>
+            <span class="contact-label-text">Email</span>
+          </div>
+          <span class="contact-value">efrenmangurali96@gmail.com</span>
+        </a>
+        
+        <div class="contact-glass-row" id="phoneCopyBtn" style="cursor: pointer !important;">
+          <div class="contact-left">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="contact-label-text">Phone</span>
+          </div>
+          <span class="contact-value" id="phoneNumberText">09691557960</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<!-- Copy Toast Notification -->
+<div id="copyToast" class="copy-toast">
+  Copied to clipboard!
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">BINARY SYSTEM</div>
+      <p class="footer-tagline">An easy-to-understand guide for learning about the binary system</p>
+    </div>
+    <ul class="footer-nav">
+      <li><a href="#home">HOME</a></li>
+      <li><a href="#topic">TOPIC</a></li>
+      <li><a href="#conversion">CONVERSION</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+    <p class="footer-copy">&copy; 2024 Group 3 | Designed by Efren Mangurali</p>
+  </div>
+</footer>
+
+<!-- Modals & Overlay Container -->
+<div class="modal-overlay" id="globalModalOverlay" aria-hidden="true"></div>
+
+<!-- Topic Modals -->
+<div class="modal" id="topicModal1" role="dialog" aria-label="Binary System Details">
+  <button class="modal-close-circle" aria-label="Close">✕</button>
+  <div class="modal-header-topic">
+    <span class="card-num">01</span>
+    <h3>Binary System</h3>
+  </div>
+  <div class="accent-line" style="margin: 1.5rem 0;"></div>
+  <div class="modal-body-topic">
+    <p>All computer data is represented using binary, a number system that uses 0s and 1s.</p>
+    <p>The binary system is the positional numeration system to the base 2. The binary notation uses only the two symbols: 0 and 1. In any position of the notation, the symbol 0 represents the absence of an assigned value; the symbol 1 represents the presence of an assigned value.</p>
+    <p>Gottfried Wilhelm von Leibniz, a seventeenth-century German mathematician, was known to be an advocate of the binary system. Leibniz felt there was a great beauty in the analogy between zero, representing the void or empty, and one, representing God or divine nature.</p>
+  </div>
+  <div style="margin-top: 2rem;">
+    <button class="modal-close-text">← Close</button>
+  </div>
+</div>
+
+<div class="modal" id="topicModal2" role="dialog" aria-label="What are Bits Details">
+  <button class="modal-close-circle" aria-label="Close">✕</button>
+  <div class="modal-header-topic">
+    <span class="card-num">02</span>
+    <h3>What are Bits?</h3>
+  </div>
+  <div class="accent-line" style="margin: 1.5rem 0;"></div>
+  <div class="modal-body-topic">
+    <p>The symbols used in binary notation are called bits, which is a short way of saying binary digits. For example, the binary notation 0101 can be described as having 1 bit in the 1-bit and 4-bit positions and 0 bit in the 2-bit and 8-bit positions.</p>
+    <p>The place values in the binary system are the powers of base 2, like in the decimal system's powers of base 10.</p>
+    <p>Binary digits can be grouped together into bytes. A binary digit, or bit, is the smallest unit of data in computing. It is represented by a 0 or a 1.</p>
+    <p>The circuits in a computer's processor are made up of billions of transistors. A transistor is a tiny switch that is activated by the electronic signals it receives. The digits 1 and 0 used in binary reflect the on and off states of a transistor.</p>
+    <p>Computer programs are sets of instructions. Each instruction is translated into machine code — simple binary codes that activate the CPU. Programmers write computer code and this is converted by a translator into binary instructions that the processor can execute. All software, music, documents, and any other information processed by a computer is also stored using binary.</p>
+    <p>Everything on a computer is represented as streams of binary numbers. Audio, images, and characters all look like binary numbers in machine code. These numbers are encoded in different data formats to give them meaning — for example, the 8-bit pattern 01000001 could be the number 65, the character 'A', or a color in an image.</p>
+  </div>
+  <div style="margin-top: 2rem;">
+    <button class="modal-close-text">← Close</button>
+  </div>
+</div>
+
+<div class="modal" id="topicModal3" role="dialog" aria-label="Decimal Integers & Fractions Details">
+  <button class="modal-close-circle" aria-label="Close">✕</button>
+  <div class="modal-header-topic">
+    <span class="card-num">03</span>
+    <h3>Decimal Integers &amp; Fractions</h3>
+  </div>
+  <div class="accent-line" style="margin: 1.5rem 0;"></div>
+  <div class="modal-body-topic">
+    <p>A decimal integer is defined as a string of decimal digits. A decimal fraction is defined as a string of decimal digits together with an embedded decimal point.</p>
+    <p>To convert decimal integers from base 10 to binary, divide the number repeatedly by 2. The division is repeated until the quotient is zero. The remainders, written in reverse order, form the binary equivalent.</p>
+    <p>To convert decimal fractions to binary, repeatedly multiply the decimal fraction by 2 and note the integer part of each product. The integer parts taken in order form the binary fraction.</p>
+    <p>Binary numerals can be converted back to decimal using expanded notation — multiplying each bit by its corresponding power of 2 and summing the results.</p>
+  </div>
+  <div style="margin-top: 2rem;">
+    <button class="modal-close-text">← Close</button>
+  </div>
+</div>
+
+<!-- Example Modals -->
+<div class="modal" id="exampleModal1" role="dialog" aria-label="Decimal to Binary Integer Example">
+  <button class="modal-close-circle" aria-label="Close">✕</button>
+  <div class="modal-header-topic">
+    <h3>How to Convert Decimal Integers to Binary</h3>
+  </div>
+  <div class="accent-line" style="margin: 1.5rem 0 1rem 0;"></div>
+  
+  <p style="margin-bottom: 16px; font-size: 15px; color: var(--text);">Example: Convert 42 to Binary</p>
+  <div id="int-example-steps"></div>
+  <div id="int-example-result"></div>
+  
+  <div class="modal-try-input-container">
+    <label for="int-custom-input">Try another integer (1–255):</label>
+    <input type="number" id="int-custom-input" min="1" max="255" value="42" placeholder="42">
+  </div>
+  
+  <div style="margin-top: 2rem;">
+    <button class="modal-close-text">← Close</button>
+  </div>
+</div>
+
+<div class="modal" id="exampleModal2" role="dialog" aria-label="Decimal to Binary Fraction Example">
+  <button class="modal-close-circle" aria-label="Close">✕</button>
+  <div class="modal-header-topic">
+    <h3>How to Convert Decimal Fractions to Binary</h3>
+  </div>
+  <div class="accent-line" style="margin: 1.5rem 0 1rem 0;"></div>
+  
+  <div id="frac-example-steps"></div>
+  <div id="frac-example-result"></div>
+  
+  <div style="margin-top: 24px; text-align: center;">
+    <button id="frac-toggle-btn" class="example-toggle" style="margin-top: 0;">Switch to Non-terminating Example (0.1)</button>
+  </div>
+  
+  <div style="margin-top: 2rem;">
+    <button class="modal-close-text">← Close</button>
+  </div>
+</div>
+
+<div class="modal" id="exampleModal3" role="dialog" aria-label="Binary to Decimal Example">
+  <button class="modal-close-circle" aria-label="Close">✕</button>
+  <div class="modal-header-topic">
+    <h3>How to Convert Binary to Decimal</h3>
+  </div>
+  <div class="accent-line" style="margin: 1.5rem 0 1rem 0;"></div>
+  
+  <p style="margin-bottom: 16px; font-size: 15px; color: var(--text);">Example: Convert 1011 to Decimal</p>
+  <div id="bin-to-dec-table-container"></div>
+  <div id="bin-to-dec-equation"></div>
+  <div id="bin-to-dec-result"></div>
+  
+  <div class="modal-try-input-container">
+    <label for="bin-custom-input">Try another binary (0–11111111):</label>
+    <input type="text" id="bin-custom-input" value="1011" placeholder="1011" maxlength="8">
+  </div>
+  
+  <div style="margin-top: 2rem;">
+    <button class="modal-close-text">← Close</button>
+  </div>
+</div>
+
+<!-- ASCII Modal -->
+<div class="modal" id="asciiModal" role="dialog" aria-label="ASCII Reference Table">
+  <button class="modal-close-circle" aria-label="Close">✕</button>
+  <div class="modal-header-topic">
+    <h3>ASCII Reference</h3>
+  </div>
+  <div class="accent-line" style="margin: 1.5rem 0 1rem 0;"></div>
+  <div class="modal-search" style="padding: 0 0 16px 0; border-bottom: none;">
+    <input type="text" id="asciiSearch" placeholder="Search by character, decimal, hex, or binary…" autocomplete="off">
+  </div>
+  <div class="modal-body" style="padding: 0; overflow-y: auto;">
+    <table class="ascii-table">
+      <thead><tr><th>DEC</th><th>HEX</th><th>BIN</th><th>CHAR</th></tr></thead>
+      <tbody id="asciiBody"></tbody>
+    </table>
+  </div>
+  <div style="margin-top: 2rem;">
+    <button class="modal-close-text">← Close</button>
+  </div>
+</div>
+
+<!-- Three.js & GLTFLoader CDNs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
