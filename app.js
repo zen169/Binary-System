@@ -1087,7 +1087,7 @@ if (binCustomInput) {
       }
     } else {
       // Don't trigger the black hole if the user is hovering over text
-      if (!document.body.classList.contains('text-hovered')) {
+      if (!document.body.classList.contains('text-hovered') && window.innerWidth > 768) {
         if (e.target.closest && !e.target.closest('.hero-content') || e.target === container || e.target.tagName === 'CANVAS') {
           isHoldingBackground = true;
           document.body.classList.add('blackhole-active');
